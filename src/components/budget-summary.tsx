@@ -4,7 +4,7 @@ import React, { useMemo } from 'react';
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Transaction } from '@/lib/types';
-import { ChartTooltipContent } from '@/components/ui/chart';
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart';
 
 interface BudgetSummaryProps {
   transactions: Transaction[];
@@ -38,33 +38,43 @@ export function BudgetSummary({ transactions }: BudgetSummaryProps) {
       </CardHeader>
       <CardContent>
         {spendingByCategory.length > 0 ? (
-          <ResponsiveContainer width="100%" height={250}>
-            <BarChart data={spendingByCategory} margin={{ top: 5, right: 20, left: 20, bottom: 5 }}>
+          <ChartContainer config={{}} className="min-h-[250px] w-full">
+            <BarChart
+              accessibilityLayer
+              data={spendingByCategory}
+              margin={{ top: 5, right: 20, left: 20, bottom: 5 }}
+            >
               <XAxis
                 dataKey="name"
-                stroke="#888888"
+                stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
               />
               <YAxis
-                stroke="#888888"
+                stroke="hsl(var(--muted-foreground))"
                 fontSize={12}
                 tickLine={false}
                 axisLine={false}
                 tickFormatter={(value) => `$${value}`}
               />
-              <Tooltip
+              <ChartTooltip
                 cursor={{ fill: 'hsl(var(--muted))' }}
-                content={<ChartTooltipContent
+                content={
+                  <ChartTooltipContent
                     formatter={(value) => `$${Number(value).toFixed(2)}`}
                     labelClassName="font-bold"
                     indicator="dot"
-                />}
+                  />
+                }
               />
-              <Bar dataKey="total" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
+              <Bar
+                dataKey="total"
+                fill="hsl(var(--primary))"
+                radius={[4, 4, 0, 0]}
+              />
             </BarChart>
-          </ResponsiveContainer>
+          </ChartContainer>
         ) : (
           <div className="flex items-center justify-center h-[250px] text-muted-foreground">
             No spending data to display.

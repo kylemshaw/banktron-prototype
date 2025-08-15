@@ -136,7 +136,7 @@ export function TransactionTable({ transactions, onUpdateTransaction }: Transact
             </TableHeader>
             <TableBody>
               {sortedAndFilteredTransactions.map(t => {
-                const info = categoryInfoMap[t.category];
+                const info = categoryInfoMap[t.category] ?? { icon: HelpCircle, color: "text-gray-500" };
                 const Icon = info.icon;
                 return (
                   <TableRow key={t.id} className="transition-colors hover:bg-muted/50">

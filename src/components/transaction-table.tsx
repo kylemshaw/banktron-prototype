@@ -87,6 +87,7 @@ export function TransactionTable({ transactions, onUpdateTransaction }: Transact
       year: 'numeric',
       month: 'short',
       day: 'numeric',
+      timeZone: 'UTC',
     });
   };
 

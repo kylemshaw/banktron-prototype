@@ -17,12 +17,14 @@ import {
 interface DateRangePickerProps extends React.ComponentProps<"div"> {
     range: DateRange | undefined;
     onRangeChange: (range: DateRange | undefined) => void;
+    disabled?: boolean;
 }
 
 export function DateRangePicker({
   className,
   range,
-  onRangeChange
+  onRangeChange,
+  disabled = false,
 }: DateRangePickerProps) {
 
   return (
@@ -36,6 +38,7 @@ export function DateRangePicker({
               "w-[300px] justify-start text-left font-normal",
               !range && "text-muted-foreground"
             )}
+            disabled={disabled}
           >
             <CalendarIcon className="mr-2 h-4 w-4" />
             {range?.from ? (

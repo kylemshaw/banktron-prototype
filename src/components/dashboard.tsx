@@ -8,10 +8,13 @@ import { BudgetSummary } from './budget-summary';
 import { TransactionTable } from './transaction-table';
 import { DateRangePicker } from './date-range-picker';
 import { DateRange } from 'react-day-picker';
-import { subDays, startOfMonth, endOfMonth } from 'date-fns';
+import { startOfMonth, endOfMonth } from 'date-fns';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
 
 export function Dashboard() {
   const [transactions, setTransactions] = useState<Transaction[]>(mockTransactions);
+  const [showAll, setShowAll] = useState(false);
   const [dateRange, setDateRange] = useState<DateRange | undefined>({
     from: startOfMonth(new Date()),
     to: endOfMonth(new Date()),
@@ -29,7 +32,8 @@ export function Dashboard() {
   };
   
   const filteredTransactions = useMemo(() => {
-    if (!dateRange?.from) return transactions;
+    if (showAll || !dateRange?.from) return transactions;
+    
     const fromDate = dateRange.from;
     const toDate = dateRange.to ?? fromDate; // If no 'to' date, use 'from' date for single day
     
@@ -44,25 +48,26 @@ export function Dashboard() {
 
       return transactionDate >= from && transactionDate <= to;
     });
-  }, [transactions, dateRange]);
+  }, [transactions, dateRange, showAll]);
 
 
   return (
     <div className="space-y-8">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <h2 className="text-2xl font-bold font-headline">Dashboard</h2>
-        <DateRangePicker
+        <div className="flex items-center space-x-4">
+           <div className="flex items-center space-x-2">
+            <Switch id="show-all-switch" checked={showAll} onCheckedChange={setShowAll} />
+            <Label htmlFor="show-all-switch">Show All</Label>
+          </div>
+          <DateRangePicker
             range={dateRange}
             onRangeChange={setDateRange}
-            className="hidden md:flex"
-        />
-      </div>
-      <div className="md:hidden mb-4">
-         <DateRangePicker
-            range={dateRange}
-            onRangeChange={setDateRange}
+            disabled={showAll}
           />
+        </div>
       </div>
+      
       <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
         <div className="lg:col-span-1">
           <CsvUploader onUpload={handleAddTransactions} />
